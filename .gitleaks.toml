@@ -1,0 +1,4 @@
+title = "Default secret detection for publication checks"
+
+[extend]
+useDefault = true

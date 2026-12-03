@@ -1,0 +1,20 @@
+[Unit]
+Description=Standalone Azure P2S VPN
+Wants=network-online.target p2s-vpn-proxy.service
+After=network-online.target systemd-resolved.service p2s-vpn-upstream.service
+Requires=systemd-resolved.service p2s-vpn-upstream.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/p2s-vpn
+ExecStart=/usr/bin/python3 -m vpn.start
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=p2s-vpn
+RuntimeDirectoryMode=0700
+UMask=0077
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

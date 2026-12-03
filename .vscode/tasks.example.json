@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "VPN: status",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}\\scripts\\wsl_vpn.ps1", "-Action", "status"],
+      "problemMatcher": []
+    },
+    {
+      "label": "VPN: start",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}\\scripts\\wsl_vpn.ps1", "-Action", "start"],
+      "problemMatcher": []
+    },
+    {
+      "label": "VPN: restart",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}\\scripts\\wsl_vpn.ps1", "-Action", "restart"],
+      "problemMatcher": []
+    },
+    {
+      "label": "VPN: stop",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}\\scripts\\wsl_vpn.ps1", "-Action", "stop"],
+      "problemMatcher": []
+    }
+  ]
+}

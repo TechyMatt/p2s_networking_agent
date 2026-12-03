@@ -1,0 +1,26 @@
+[Unit]
+Description=Local browser proxy over the Azure P2S VPN
+BindsTo=p2s-vpn.service
+PartOf=p2s-vpn.service
+After=p2s-vpn.service systemd-resolved.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=tinyproxy
+Group=tinyproxy
+ExecStartPre=+/bin/sh -c 'until /usr/bin/env PYTHONPATH=/opt/p2s-vpn /usr/bin/python3 -m vpn.health; do sleep 2; done'
+ExecStart=/usr/bin/tinyproxy -d -c /etc/tinyproxy/p2s-vpn.conf
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+RuntimeDirectory=p2s-vpn-proxy
+RuntimeDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

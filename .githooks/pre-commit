@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+if [ -x ".venv/Scripts/python.exe" ]; then
+    exec ".venv/Scripts/python.exe" -m scripts.check_publish --commit
+elif [ -x ".venv/bin/python" ]; then
+    exec ".venv/bin/python" -m scripts.check_publish --commit
+else
+    exec python -m scripts.check_publish --commit
+fi

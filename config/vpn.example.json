@@ -1,0 +1,12 @@
+{
+  "endpoint_ip": "REPLACE_WITH_GATEWAY_PUBLIC_IPV4",
+  "private_cidrs": ["10.70.0.0/16"],
+  "dns_ip": "10.70.2.4",
+  "dns_domains": [
+    "apps.internal",
+    "azurecontainerapps.io",
+    "blob.core.windows.net",
+    "dfs.core.windows.net",
+    "file.core.windows.net"
+  ]
+}

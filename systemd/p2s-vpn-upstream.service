@@ -1,0 +1,15 @@
+[Unit]
+Description=Restore WSL host-provided DNS for split DNS
+Wants=network-online.target
+After=network-online.target systemd-resolved.service
+Requires=systemd-resolved.service
+Before=p2s-vpn.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/p2s-vpn
+ExecStart=/usr/bin/python3 -m vpn.upstream
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
