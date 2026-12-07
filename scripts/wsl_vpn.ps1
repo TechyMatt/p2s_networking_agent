@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('install', 'start', 'stop', 'restart', 'status', 'logs', 'proxy-status', 'proxy-logs', 'browser', 'enable-startup', 'disable-startup', 'keep-alive')]
+    [ValidateSet('install', 'start', 'stop', 'restart', 'status', 'routes', 'logs', 'proxy-status', 'proxy-logs', 'browser', 'enable-startup', 'disable-startup', 'keep-alive')]
     [string]$Action = 'status',
     [string]$Distribution = 'Ubuntu-24.04',
     [switch]$InPrivate
@@ -65,6 +65,7 @@ switch ($Action) {
         Wait-Proxy
         Write-Output 'HTTP proxy reachable from Windows.'
     }
+    'routes' { Invoke-Wsl -Arguments @('ip', '-4', 'route', 'show', 'dev', 'tun0') }
     'logs' { Invoke-Wsl -Arguments @('journalctl', '-u', 'p2s-vpn.service', '-n', '60', '--no-pager') }
     'proxy-status' { Invoke-Wsl -Arguments @('systemctl', '--no-pager', '--full', 'status', 'p2s-vpn-proxy.service') }
     'proxy-logs' { Invoke-Wsl -Arguments @('journalctl', '-u', 'p2s-vpn-proxy.service', '-n', '60', '--no-pager') }

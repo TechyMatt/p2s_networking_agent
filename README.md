@@ -70,7 +70,7 @@ is **startup after Windows sign-in**, not a machine-wide pre-login service.
 Systemd services alone do not keep a WSL distribution alive. The keep-alive uses
 negligible CPU but leaves WSL memory allocated while running.
 
-Other actions: `stop`, `restart`, `logs`, `proxy-status`, `proxy-logs`, `browser`,
+Other actions: `stop`, `restart`, `routes`, `logs`, `proxy-status`, `proxy-logs`, `browser`,
 and `disable-startup`.
 Stopping the VPN intentionally leaves the private destination firewall rules in
 place and stops its proxy. Starting/restarting the VPN also starts/restarts the
@@ -104,6 +104,9 @@ TUN device; use the OpenVPN health result instead.
 
 ```powershell
 # Routes currently installed on the VPN interface.
+.\scripts\wsl_vpn.ps1 -Action routes
+
+# Equivalent direct WSL command.
 wsl --distribution Ubuntu-24.04 --exec ip -4 route show dev tun0
 
 # All IPv4 routes, including the public internet default route.

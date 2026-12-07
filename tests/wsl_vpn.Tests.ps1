@@ -8,6 +8,20 @@ $dispatch = $ast.Find({
 }, $false)
 $browserBody = ($dispatch.Clauses | Where-Object { $_.Item1.Value -eq 'browser' }).Item2.Extent.Text
 $browserAction = [scriptblock]::Create($browserBody.Substring(1, $browserBody.Length - 2))
+$routesBody = ($dispatch.Clauses | Where-Object { $_.Item1.Value -eq 'routes' }).Item2.Extent.Text
+$routesAction = [scriptblock]::Create($routesBody.Substring(1, $routesBody.Length - 2))
+
+Describe 'VPN routes action' {
+    function Invoke-Wsl { param([string[]]$Arguments) }
+    Mock Invoke-Wsl { '10.70.0.0/16 dev tun0' }
+
+    It 'shows installed IPv4 routes on the VPN interface' {
+        & $routesAction | Should Be '10.70.0.0/16 dev tun0'
+        Assert-MockCalled Invoke-Wsl -Times 1 -Exactly -Scope It -ParameterFilter {
+            ($Arguments -join ' ') -eq 'ip -4 route show dev tun0'
+        }
+    }
+}
 
 Describe 'VPN browser launcher' {
     function Invoke-Wsl {}
